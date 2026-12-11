@@ -1,0 +1,3 @@
+[build]
+  command = "node scripts/generate-supabase-config.js && npm run build"
+  publish = "."

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KMCC Membership Registration</title>
+  <link rel="icon" href="./kmcc logo.png" type="image/png">
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-green-50 min-h-screen flex items-center justify-center">
+
+  <!-- 🟢 Terms Modal -->
+  <!-- <div id="terms-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 px-4"> -->
+  <div id="terms-modal" class="hidden">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg">
+      <h2 class="text-xl font-bold mb-4 text-green-700">KMCC Terms and Conditions</h2>
+
+      <div class="text-sm text-gray-700 mb-4">
+        <h2 class="text-lg font-bold mb-2">സലാല കെഎംസിസി മെമ്പർഷിപ്പ് നിയമാവലികൾ</h2>
+        <ol class="list-decimal list-inside space-y-2">
+          <li>ഇന്ത്യൻ യൂണിയൻ മുസ്‌ലിം ലീഗിൻ്റെ പ്രവാസി സംഘടന ആണ് KMCC.</li>
+          <li>മുസ്ലിം ലീഗിൻ്റെ ആശയ ആദർശവുമായി പിന്തുണച്ചു പ്രവർത്തിക്കുന്നവർക്ക് ആണ് KMCC യിൽ അംഗമാകാൻ സാധിക്കുക.</li>
+          <li>രണ്ട് വർഷമാണ് മെമ്പർഷിപ്പ് കാലാവധി.</li>
+          <li>ഒമാനി 2 റിയാൽ ആണ് മെമ്പർഷിപ്പ് തുക.</li>
+          <li>സംഘടനക്ക് വിരുദ്ധമായ പ്രവർത്തനങ്ങളിൽ ഏർപ്പെട്ടാൽ മെമ്പർഷിപ്പ് റദ്ദ് ചെയ്യാൻ കേന്ദ്ര കമ്മറ്റി ക്ക് അധികാരം
+            ഉണ്ടായിരിക്കും.</li>
+        </ol>
+        <p class="mt-4">
+          മേൽ പറഞ്ഞ കാര്യങ്ങൾ എനിക്ക് പൂർണ്ണമായ ബോധ്യം ഉണ്ട്. കെഎംസിസിയുടെ നിയമാവലിക്ക് വിധേയമായി പ്രവർത്തിക്കാൻ ഞാൻ
+          തയ്യാറാണ്. ഇതിനാൽ സാക്ഷ്യപ്പെടുത്തുന്നു.
+        </p>
+      </div>
+
+
+      <!-- ✅ Agreement Checkbox -->
+      <div class="flex items-center mb-4">
+        <input type="checkbox" id="agree-checkbox"
+          class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded" />
+        <label for="agree-checkbox" class="ml-2 text-sm text-gray-700">I agree to the terms</label>
+      </div>
+
+      <div class="flex justify-end space-x-2">
+        <button id="decline-btn" class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">Decline</button>
+        <button id="accept-btn"
+          class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled>Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🟢 Civil ID + DOB Form -->
+  <main id="lookup-section" class="bg-white p-6 sm:p-8 rounded-lg shadow-md w-full max-w-md mx-4 hidden">
+    <div class="flex justify-center mb-6">
+      <img src="kmcc logo.png" alt="Logo" class="h-20 sm:h-24 w-auto" loading="lazy" />
+    </div>
+
+    <h1 class="text-xl sm:text-2xl font-bold mb-6 text-center text-green-700">KMCC Membership</h1>
+    <form id="lookup-form" class="space-y-5">
+      <div>
+        <label for="civilId" class="block text-sm font-medium text-gray-700 mb-1">Civil ID</label>
+        <input type="text" id="civilId" required inputmode="numeric" pattern="[0-9]*"
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 text-base"
+          placeholder="Enter your Civil ID" />
+      </div>
+      <div>
+        <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+        <input type="date" id="dob" required
+          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 text-base" />
+      </div>
+      <button type="submit"
+        class="w-full bg-green-600 text-white py-3 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors text-base font-medium">
+        Search
+      </button>
+      <button id="downloadBtn" style="display: none;">Download ID Card</button>
+      <canvas id="idCanvas" width="600" height="350" style="display: none;"></canvas>
+    </form>
+    <div class="mt-6 text-center">
+      <p class="text-sm sm:text-base text-gray-600">
+        Not registered yet?
+        <button onclick="openCivilIdModal()"
+          class="text-green-600 hover:text-green-700 font-medium ml-1 hover:underline focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 rounded-sm inline-block border-0 bg-transparent cursor-pointer">
+          Add Membership
+        </button>
+      </p>
+    </div>
+    <div id="civilIdModal" class="fixed inset-0 bg-green-50 bg-opacity-50 flex items-center justify-center hidden z-50">
+      <div class="bg-white p-6 rounded-lg shadow-lg w-80">
+        <h2 class="text-lg font-semibold mb-4">Enter Civil ID</h2>
+        <input type="text" id="civilIdInput"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500"
+          placeholder="Civil ID">
+        <div id="civilIdError" class="text-red-500 text-sm mt-2 hidden"></div>
+        <div class="flex justify-end space-x-2 mt-6">
+          <button onclick="checkCivilId()"
+            class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition-colors">Submit</button>
+          <button onclick="closeCivilIdModal()"
+            class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 transition-colors">Close</button>
+        </div>
+      </div>
+    </div>
+
+
+
+  </main>
+
+  <!-- 🩺 Medical scheme renewal popup (shown after a successful search).
+       Self-contained styles (rn-*): it must not depend on dist/output.css,
+       which is prebuilt and misses classes. Mobile: bottom sheet. -->
+  <style>
+    .rn-overlay { position: fixed; inset: 0; z-index: 60; display: none;
+      background: rgba(0,0,0,.5); align-items: flex-end; justify-content: center; }
+    .rn-overlay.rn-open { display: flex; }
+    .rn-dialog { background: #fff; width: 100%; max-width: 32rem;
+      max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column;
+      border-radius: 16px 16px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.25);
+      font-size: 15px; line-height: 1.45; color: #374151; }
+    @media (min-width: 640px) {
+      .rn-overlay { align-items: center; padding: 16px; }
+      .rn-dialog { border-radius: 12px; max-height: 88vh; max-height: 88dvh; }
+    }
+    .rn-head { padding: 16px 18px 10px; border-bottom: 1px solid #e5e7eb; }
+    .rn-title { margin: 0; font-size: 18px; font-weight: 700; color: #15803d; }
+    .rn-greet { margin: 4px 0 0; font-size: 14px; color: #4b5563; }
+    .rn-body { padding: 12px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto; min-height: 0; }
+    .rn-question { margin: 0 0 12px; font-weight: 600; color: #111827; }
+    .rn-question small { display: block; font-weight: 500; color: #374151; margin-top: 2px; font-size: 14px; }
+    .rn-terms { border: 1px solid #e5e7eb; border-radius: 8px; background: #f9fafb;
+      padding: 10px 12px; font-size: 13.5px; margin-bottom: 14px; }
+    .rn-terms summary { font-weight: 600; color: #15803d; cursor: pointer; }
+    .rn-terms p { margin: 8px 0 0; }
+    .rn-label { display: block; font-size: 14px; font-weight: 600; margin: 0 0 8px; color: #374151; }
+    .rn-input { display: block; width: 100%; box-sizing: border-box; margin-bottom: 10px;
+      padding: 10px 12px; font-size: 16px; /* 16px: no iOS zoom */
+      border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; }
+    .rn-input:focus { outline: none; border-color: #16a34a; box-shadow: 0 0 0 2px rgba(22,163,74,.2); }
+    .rn-agree { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 6px 0 4px; }
+    .rn-agree input { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 1px; accent-color: #16a34a; }
+    .rn-error { color: #dc2626; font-size: 14px; margin: 6px 0 0; display: none; }
+    .rn-error.rn-show { display: block; }
+    .rn-foot { display: flex; gap: 10px; padding: 12px 18px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid #e5e7eb; background: #fff; border-radius: 0 0 12px 12px; }
+    .rn-btn { flex: 1 1 0; padding: 12px 10px; font-size: 16px; font-weight: 600;
+      border-radius: 8px; border: 0; cursor: pointer; }
+    .rn-btn-no { background: #e5e7eb; color: #111827; }
+    .rn-btn-yes { background: #16a34a; color: #fff; }
+    .rn-btn-yes:disabled { opacity: .5; cursor: not-allowed; }
+    body.rn-lock { overflow: hidden; }
+  </style>
+  <div id="renewModal" class="rn-overlay" role="dialog" aria-modal="true" aria-labelledby="renewTitle">
+    <div class="rn-dialog">
+      <div class="rn-head">
+        <h3 id="renewTitle" class="rn-title">സലാല കെഎംസിസി മെഡിക്കൽ സ്കീം 2027</h3>
+        <p id="renewGreeting" class="rn-greet"></p>
+      </div>
+
+      <div class="rn-body">
+        <p class="rn-question">Do you want to renew your medical scheme membership?
+          <small>മെഡിക്കൽ സ്കീം അംഗത്വം പുതുക്കാൻ താല്പര്യമുണ്ടോ?</small></p>
+
+        <details class="rn-terms">
+          <summary>Terms &amp; Conditions / നിബന്ധനകൾ (tap to read)</summary>
+          <p>സലാല കെഎംസിസി മെഡിക്കൽ സ്കീം</p>
+          <p>1. മെഡിക്കൽ സ്ക്കിം കാലവധി ജനുവരി ഒന്ന് മുതൽ ഡിസംമ്പർ 31 വരെ ആയിരിക്കും.</p>
+          <p>2. സലാല കെഎംസിസിയിൽ അംഗമായവർക്ക് മാത്രമേ ഈ സ്കീമിൽ അംഗമാകാൻ സാധിക്കൂ.</p>
+          <p>3. കാലയളവിൽ അംഗത്തിന്ന് ചികിത്സക്ക് ലഭ്യമാകുന്ന തുക 750 ഒമാനി റിയാൽ വരെ ആയിരിക്കും.
+            നാട്ടിൽ വെച്ച് ഈ കാലയളവിൽ 50000 രൂപക്ക് മുകളിൽ വരുന്ന ചികിത്സക്ക് മാനദന്ധനത്തിന് വിധേയമായി 25000 രൂപയും
+            150000 രൂപക് മുകളിൽ വരുന്നു തുകകൾക്കു 50000 വും നൽകുന്നതും
+            അംഗത്തിന് ജീവഹാനി സംഭവിക്കുകയാണ് എങ്കിൽ നോമിനിക്ക് രണ്ട് ലക്ഷം രൂപ ലഭ്യമാകുന്നതാണ്.</p>
+          <p>4. സലാലയിലേ ഹോസ്പിറ്റലുകളിൽ അഡ്മിറ്റ് ആവാതെ തന്നെ 50 റിയാലിന് മുകളിൽ വരുന്ന ബില്ലുകൾക് 50%
+            നൽകുന്നതുമാണ്. വർഷത്തിൽ ഒരു തവണ മാത്രം.
+            <br>വനിത അംഗങ്ങൾക്ക് പ്രസവത്തിനും പ്രസവ അനുബന്ധ ചികിത്സക്കും തുക ലഭ്യമാകുന്നത് അല്ല.</p>
+          <p>5. കെ.എംസിസി അല്ലാത്ത മെമ്പമാർക്ക് മെഡിക്കൽ സ്കീം അംഗതത്വം കൊടുത്തത് ശ്രദ്ധയിൽ പെട്ടാൽ ആ അംഗത്വം
+            റദ്ധ് ചെയ്യാൻ കേന്ദ്ര കമ്മറ്റിക്ക് അധികാരം ഉണ്ടായിക്കുന്നതാണ്.</p>
+          <p>6. മെഡിക്കൽ സ്കീമിൽ അംഗമാകനുള്ള തുക ഒരു വർഷത്തേക്ക് 10 റിയാൽ ആയിരിക്കും.</p>
+          <p>7. സ്കീം അംഗങ്ങൾ ഹോസ്പിറ്റലിൽ അഡ്മിറ്റ് ആകുന്ന മുറക്ക് ഏരിയ കമ്മറ്റിയെ അറിയിക്കുകയും ഉടനെ തന്നെ ഏരിയ
+            കമ്മറ്റി കേന്ദ്ര കമ്മറ്റിയെ ആ വിവരം ധരിപ്പിക്കേണ്ടതാണ്.</p>
+          <p>8. പുതുതായി മെമ്പർഷിപ്പ് എടുത്ത് അംഗത്വം സ്വീകരിക്കുന്ന അംഗങ്ങൾക്ക് മെഡിക്കൽ സ്കീമിന്റെ ആനുകൂല്യം 1
+            വർഷത്തിനു ശേഷം മാത്രമായിരിക്കും ലഭിക്കുക.</p>
+          <p>9. മെഡിക്കൽ സ്കിം ക്യാമ്പയിൻ കാലയളവിൽ മെമ്പർ സ്വദേശത്താണങ്കിൽ സലാലയിൽ തിരിച്ച് എത്തിയാൽ 15
+            ദിവസത്തിനുള്ളിൽ മെഡിക്കൽ സ്ക്കിം അംഗത്ത്വം എടുക്കാവുന്നതാണ്.</p>
+          <p>10. 2023 ന് ശേഷം തുടർച്ചയായി 5 വർഷം മെഡിക്കൽ സ്കീമിൽ അംഗം ആകുകയും 50 വയസ്സിനു ശേഷം നാട്ടിലേക്ക്
+            ക്യാൻസൽ ചെയ്ത് പോകുന്ന അവസരത്തിൽ മെഡിക്കൽ സ്കീം ആനുകൂല്യം കൈ പറ്റാത്ത മെഡിക്കൽ അംഗങ്ങൾക്ക് ഒരു ലക്ഷം
+            രൂപ ലഭിക്കുന്നതാകും. (സ്ത്രീകൾക്ക് ബാധകമല്ല)</p>
+          <p style="margin-top:12px;font-weight:600;">സലാല കെഎംസിസി<br>കേന്ദ്ര കമ്മിറ്റി.</p>
+        </details>
+
+        <!-- Nominee: the scheme pays the nominee, so confirm/enter it here -->
+        <p class="rn-label">Nominee details</p>
+        <input id="renewNomineeName" class="rn-input" type="text" placeholder="Nominee name" autocomplete="off" />
+        <input id="renewNomineeContact" class="rn-input" type="tel" inputmode="tel" placeholder="Nominee contact number" />
+        <select id="renewNomineeRelation" class="rn-input">
+          <option value="">Relationship</option>
+          <option value="Wief">Wife/Husband</option>
+          <option value="Father">Father/Mother</option>
+          <option value="Son">Son/Daughter</option>
+          <option value="Brother">Brother/Sister</option>
+          <option value="Friend">Friend</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label class="rn-agree">
+          <input id="renewAgree" type="checkbox" />
+          <span>I have read and agree to the medical scheme Terms &amp; Conditions</span>
+        </label>
+        <p id="renewError" class="rn-error"></p>
+      </div>
+
+      <div class="rn-foot">
+        <button id="renewNoBtn" type="button" class="rn-btn rn-btn-no">Not now</button>
+        <button id="renewYesBtn" type="button" class="rn-btn rn-btn-yes">Yes, renew</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase } from './supabase.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const acceptBtn = document.getElementById('accept-btn');
+      const declineBtn = document.getElementById('decline-btn');
+      const agreeCheckbox = document.getElementById('agree-checkbox');
+      const modal = document.getElementById('terms-modal');
+      const mainContent = document.getElementById('lookup-section');
+
+      // Set default states
+      agreeCheckbox.checked = false;
+      acceptBtn.disabled = true;
+
+      // Check if terms were accepted within the last hour
+      const acceptedAt = parseInt(localStorage.getItem('termsAcceptedAt') || '0');
+      const now = Date.now();
+      const oneHour = 60 * 60 * 1000; // 1 hour in ms
+
+      if (acceptedAt && (now - acceptedAt < oneHour)) {
+        // User already accepted recently - show main content
+        modal.classList.add('hidden');
+        mainContent.classList.remove('hidden');
+      } else {
+        // First time or expired - show terms modal
+        modal.classList.remove('hidden');
+        mainContent.classList.add('hidden');
+      }
+
+      // Enable Accept button only when checkbox is checked
+      agreeCheckbox.addEventListener('change', () => {
+        acceptBtn.disabled = !agreeCheckbox.checked;
+      });
+
+      // Accept button logic
+      acceptBtn.addEventListener('click', () => {
+        const now = Date.now();
+        localStorage.setItem('termsAcceptedAt', now.toString());
+        modal.classList.add('hidden');
+        mainContent.classList.remove('hidden');
+      });
+
+      // Decline button logic
+      declineBtn.addEventListener('click', () => {
+        alert('You must accept the terms to access the portal.');
+      });
+
+      // Clear member data on page load
+      localStorage.removeItem('memberData');
+
+      // Bump this when the medical terms text changes: the database stores
+      // which version each member agreed to.
+      const MEDICAL_TERMS_VERSION = 'medical-2027-v1';
+
+      // Look up ONE member by civil ID + DOB.
+      // Uses the secure database function (member_portal_setup.sql). Until
+      // that SQL is run, falls back to the old view so the page keeps working.
+      async function lookupMember(civilId, dob) {
+        const rpc = await supabase.rpc('member_portal_lookup', { p_civil_id: civilId, p_dob: dob });
+        if (!rpc.error) {
+          if (!rpc.data || rpc.data.error) return { error: rpc.data?.error || 'No matching member found.' };
+          return { member: rpc.data, secure: true };
+        }
+        if (rpc.error.code !== 'PGRST202') return { error: rpc.error.message };
+
+        const { data, error } = await supabase
+          .from('member_with_area_district1')
+          .select('*')
+          .eq('civil_id', civilId)
+          .eq('dob', dob)
+          .maybeSingle();
+        if (error || !data) return { error: 'No matching member found. Please check Civil ID and DOB.' };
+        return { member: data, secure: false };
+      }
+
+      function goToMemberPage(member) {
+        localStorage.setItem('memberData', JSON.stringify(member));
+        window.location.href = 'member.html';
+      }
+
+      // ---- Renewal popup ----
+      const renewModal = document.getElementById('renewModal');
+      const renewAgree = document.getElementById('renewAgree');
+      const renewYesBtn = document.getElementById('renewYesBtn');
+      const renewNoBtn = document.getElementById('renewNoBtn');
+      const renewError = document.getElementById('renewError');
+      const nomName = document.getElementById('renewNomineeName');
+      const nomContact = document.getElementById('renewNomineeContact');
+      const nomRelation = document.getElementById('renewNomineeRelation');
+
+      // Phones: when the keyboard opens the popup gets shorter; bring the
+      // field being typed in back into view (after the keyboard animation).
+      renewModal.addEventListener('focusin', (e) => {
+        if (!e.target.matches('input, select')) return;
+        setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 350);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+          const el = document.activeElement;
+          if (renewModal.classList.contains('rn-open') && el && renewModal.contains(el)) {
+            el.scrollIntoView({ block: 'center' });
+          }
+        });
+      }
+
+      function showRenewError(msg) {
+        renewError.textContent = msg;
+        renewError.classList.toggle('rn-show', !!msg);
+        if (msg) renewError.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      // Resolves when the member answers; returns the (possibly updated) member
+      function askToRenew(member, civilId, dob) {
+        return new Promise((resolve) => {
+          document.getElementById('renewGreeting').textContent =
+            `Assalamu alaikum ${member.name || ''}` +
+            (member.membership_id ? ` (KMCC No. ${member.membership_id})` : '');
+          nomName.value = member.nominee_name || '';
+          nomContact.value = member.nominee_contact || '';
+          // Keep the saved relationship even if it isn't one of the list's
+          // values (older records were typed in differently)
+          const savedRel = (member.nominee_relation || '').trim();
+          if (savedRel && ![...nomRelation.options].some(o => o.value === savedRel)) {
+            nomRelation.add(new Option(savedRel, savedRel));
+          }
+          nomRelation.value = savedRel;
+          renewAgree.checked = false;
+          renewYesBtn.disabled = true;
+          showRenewError('');
+          renewModal.classList.add('rn-open');
+          document.body.classList.add('rn-lock');   // page behind doesn't scroll
+          renewModal.querySelector('.rn-body').scrollTop = 0;
+
+          const close = (result) => {
+            renewModal.classList.remove('rn-open');
+            document.body.classList.remove('rn-lock');
+            renewAgree.onchange = renewYesBtn.onclick = renewNoBtn.onclick = null;
+            resolve(result);
+          };
+
+          renewAgree.onchange = () => { renewYesBtn.disabled = !renewAgree.checked; };
+          renewNoBtn.onclick = () => close(member);
+          renewYesBtn.onclick = async () => {
+            const nominee = {
+              nominee_name: nomName.value.trim(),
+              nominee_contact: nomContact.value.trim(),
+              nominee_relation: nomRelation.value
+            };
+            if (!nominee.nominee_name || !nominee.nominee_contact || !nominee.nominee_relation) {
+              showRenewError('Please fill all nominee details.');
+              return;
+            }
+            renewYesBtn.disabled = true;
+            renewYesBtn.textContent = 'Saving...';
+            const { data, error } = await supabase.rpc('member_portal_accept_medical', {
+              p_civil_id: civilId,
+              p_dob: dob,
+              p_terms_version: MEDICAL_TERMS_VERSION,
+              p_nominee: nominee
+            });
+            renewYesBtn.textContent = 'Yes, renew';
+            if (error || data?.error) {
+              renewYesBtn.disabled = false;
+              showRenewError(data?.error || 'Could not save. Please try again.');
+              console.error('accept medical failed:', error);
+              return;
+            }
+            alert('Thank you! Your medical scheme renewal request has been sent. ' +
+              'Your area committee will contact you to complete the renewal.');
+            close(data);
+          };
+        });
+      }
+
+      document.getElementById('lookup-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = e.submitter || e.target.querySelector('button[type=submit]');
+
+        const civilId = document.getElementById('civilId').value.trim();
+        const dob = document.getElementById('dob').value;
+        if (!civilId || !dob) return;
+
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Searching...'; }
+        const result = await lookupMember(civilId, dob);
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Search'; }
+
+        if (result.error) {
+          alert(result.error);
+          return;
+        }
+
+        let member = result.member;
+        if (result.secure && member.offer_medical) {
+          member = await askToRenew(member, civilId, dob);
+        } else if (member.medical_status === 'P') {
+          alert('Your medical scheme renewal request is waiting for approval.');
+        }
+        goToMemberPage(member);
+      });
+
+      // Civil ID registration modal functions
+      window.openCivilIdModal = function () {
+        document.getElementById('civilIdModal').classList.remove('hidden');
+      }
+
+      window.closeCivilIdModal = function () {
+        document.getElementById('civilIdModal').classList.add('hidden');
+        document.getElementById('civilIdError').classList.add('hidden');
+        document.getElementById('civilIdInput').value = '';
+      }
+
+      window.checkCivilId = async function () {
+        const civilId = document.getElementById('civilIdInput').value.trim();
+        const errorBox = document.getElementById('civilIdError');
+
+        if (!civilId) {
+          errorBox.textContent = 'Please enter a Civil ID.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          // Secure check (yes/no only). Falls back to the old direct query
+          // until member_portal_v2.sql has been run.
+          let data = null;
+          const rpc = await supabase.rpc('member_portal_civil_id_exists', { p_civil_id: civilId });
+          if (!rpc.error) {
+            data = rpc.data === true ? { civil_id: civilId } : null;
+          } else if (rpc.error.code === 'PGRST202') {
+            const old = await supabase
+              .from('membership')
+              .select('civil_id')
+              .eq('civil_id', civilId)
+              .maybeSingle();
+            if (old.error) throw old.error;
+            data = old.data;
+          } else {
+            throw rpc.error;
+          }
+
+          if (data) {
+            errorBox.textContent = 'Your Civil ID is already registered. Please contact admin.';
+            errorBox.classList.remove('hidden');
+            return;
+          }
+
+          // Clear modal and redirect
+          document.getElementById('civilIdInput').value = '';
+          document.getElementById('civilIdError').classList.add('hidden');
+          document.getElementById('civilIdModal').classList.add('hidden');
+
+          // Redirect to member.html for new registration
+          window.location.href = `member.html?civilId=${encodeURIComponent(civilId)}&mode=new`;
+        } catch (error) {
+          if (error.code === 'PGRST116') {
+            // No data found, Civil ID is available
+            document.getElementById('civilIdInput').value = '';
+            document.getElementById('civilIdError').classList.add('hidden');
+            document.getElementById('civilIdModal').classList.add('hidden');
+            window.location.href = `member.html?civilId=${encodeURIComponent(civilId)}&mode=new`;
+          } else {
+            console.error('Error checking Civil ID:', error);
+            errorBox.textContent = 'An error occurred. Please try again later.';
+            errorBox.classList.remove('hidden');
+          }
+        }
+      }
+
+      window.closeRegistrationForm = function () {
+        document.getElementById('registrationForm').classList.add('hidden');
+        document.getElementById('civilIdModal').classList.remove('hidden');
+        document.getElementById('civilIdInput').value = '';
+        document.getElementById('civilIdError').classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+
+</html>
