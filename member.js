@@ -148,7 +148,7 @@ function populateExistingMemberData(data) {
                     await generateAndDownloadCardDirect();
                 } catch (err) {
                     console.error('Direct download failed:', err);
-                    customAlert('Could not download ID card.');
+                    customAlert(err && err.message ? err.message : 'Could not download ID card.');
                 }
             };
         }
@@ -500,11 +500,32 @@ async function deliverCardImage(blob, canvas, fileName) {
     return true;
 }
 
-async function generateAndDownloadCardDirect() {
-    // Ensure we have member data
-    const stored = localStorage.getItem('memberData');
+// The card must show the member's CURRENT status: "Medical: YES" only once
+// their medical is approved this year. The copy saved in the browser at
+// search time can be old (approved since, or reset for the new year), so
+// the latest details are read from the server right before printing.
+async function loadLatestMemberData() {
+    const stored = JSON.parse(localStorage.getItem('memberData') || 'null');
     if (!stored) throw new Error('No member data');
-    const memberData = JSON.parse(stored);
+    const civilId = stored.civil_id;
+    const dob = (stored.dob || '').split('T')[0];
+    const { data, error } = await supabase.rpc('member_portal_lookup', {
+        p_civil_id: civilId, p_dob: dob,
+    });
+    if (error || !data || data.error) {
+        throw new Error('Could not check your latest details. Please check your internet and try again.');
+    }
+    localStorage.setItem('memberData', JSON.stringify(data));
+    return data;
+}
+
+async function generateAndDownloadCardDirect() {
+    const memberData = await loadLatestMemberData();
+    if ((memberData.status || '').toUpperCase() !== 'A') {
+        throw new Error('The ID card is available once your membership is approved.');
+    }
+    // Medical line only for an approved medical (not a pending request)
+    memberData.medical = memberData.medical === true;
 
     await loadCardLabels();
     const { wrapper, card, photo, bg } = buildCardElement(memberData);
